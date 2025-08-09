@@ -7,10 +7,17 @@
     font-family: "Be Vietnam Pro", sans-serif;
 }
 
-body {
-    font-size: 1rem;
-    overflow-x: hidden;
+/* Base styles for mobile-first approach */
+html {
+    font-size: 16px;
 }
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+
 
 :root {
     /* === Primary Colors === */
@@ -102,26 +109,6 @@ body {
 
 }
 
-.round-nav {
-
-    position: relative;
-    z-index: -1;
-
-
-
-}
-
-.round-nav img {
-
-
-    position: absolute;
-    z-index: -1;
-    top: -20rem;
-    right: -7rem;
-    max-width: 100%;
-    overflow-x: hidden;
-
-}
 
 /* nav bar end  */
 
@@ -244,15 +231,15 @@ body {
 
 }
 
-.round-about img{
-   position: absolute;
-  z-index: -1;
-  right: 25rem;
-  bottom: -44rem;
-  min-width: 800px; /* apne image size ke hisaab se */
-  pointer-events: none;
-    
-    
+.round-about img {
+    position: absolute;
+    z-index: -1;
+    right: 25rem;
+    bottom: -44rem;
+    min-width: 800px;
+    pointer-events: none;
+
+
 }
 
 .about-content-2 p {
@@ -280,10 +267,26 @@ body {
     gap: 2rem;
 }
 
+@media (max-width: 480px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .test-monial-card {
+        display: none;
+    }
+    
+    .test-monial-card:first-child {
+        display: flex;
+    }
+}
+
 
 .test-monial-card {
-      width: 100%;           /* Always take full available width */
-    max-width: 600px;      /* But never go beyond 600px */
+    width: 100%;
+    max-width: 600px;
     aspect-ratio: 3 / 1;
     background-color: #FAFAFA;
     margin-top: 6rem;
@@ -309,7 +312,7 @@ body {
 }
 
 .test-image {
-    
+
     width: 92px;
     height: auto;
     margin-top: -40px;
@@ -345,10 +348,12 @@ body {
 .cta {
 
     height: 250px;
+    overflow: hidden !important;
     background-color: #F3613C;
     margin-top: 10rem;
     display: flex;
     justify-content: space-around;
+    overflow-x: hidden;
 }
 
 .cta-content {
@@ -386,12 +391,27 @@ body {
     background-color: #e2e2e1;
 }
 
+.cta-round-bar {
+    position: relative;
+
+}
+
+.cta-round-bar img {
+    position: absolute;
+    z-index: -1;
+    right: 25rem;
+    bottom: 44rem;
+   
+
+}
+
 .footer {
-    height: 300px;
+    height: auto;
     background-color: #1E1E26;
     display: flex;
     flex-wrap: wrap-reverse;
     justify-content: space-around;
+    overflow-x: hidden;
 
 }
 
@@ -405,6 +425,18 @@ body {
 
 
 
+
+.social-icons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .social-icons {
+        margin-top: 1rem;
+    }
+}
 
 .social-icon {
     margin-top: 3rem;
@@ -489,6 +521,21 @@ body {
     cursor: pointer;
 }
 
+@media (max-width: 480px) {
+    .foote-btn input {
+        width: 70%;
+        padding: 0.8rem;
+        font-size: 0.9rem;
+        border-radius: 1.5rem;
+    }
+    
+    .second-footer-btn button {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+        border-radius: 1.5rem;
+    }
+}
+
 
 .second-footer-btn button {
 
@@ -519,14 +566,13 @@ body {
 
 /* ========== 📱 1. Small Phones / Extra Small Devices (max-width: 480px) ========== */
 @media (max-width: 480px) {
-
-
-
-    .nav-bar{
-        justify-content: space-evenly;
-        gap: 8rem;
-        
+    /* Navigation */
+    .nav-bar {
+        justify-content: space-between;
+        padding: 0 1.5rem;
+        margin-top: 1.5rem;
     }
+
     .nav-links {
         display: none;
     }
@@ -540,118 +586,210 @@ body {
         margin-top: -0.6rem;
     }
 
+    /* Hero section */
     .hero-section {
         flex-direction: column-reverse;
-        gap: 1rem;
+        gap: 2rem;
         align-items: center;
+        padding: 0 1.5rem;
+        margin-top: 3rem;
     }
 
     .hero-img {
-
-        max-width: 450px;
-        width: 100%;
+        max-width: 100%;
         height: auto;
-
     }
 
     .hero-content {
-        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .hero-content h1 {
         text-align: center;
-        font-size: 2.5rem;
-
+        font-size: 2rem;
+        line-height: 1.2;
     }
 
-    br {
+    .hero-br {
         display: none;
     }
 
     .hero-content p {
         text-align: center;
         margin-top: 1rem;
+        font-size: 0.9rem;
+        line-height: 1.6;
     }
 
     .hero-btn {
         justify-content: center;
         display: flex;
+        margin-top: 1.5rem;
     }
 
+    /* About section */
     .about-us-section {
         flex-direction: column;
         gap: 3rem;
-
+        padding: 0 1.5rem;
+        margin-top: 4rem;
     }
 
     .about-content-1 h1 {
         text-align: center;
+        font-size: 2rem;
     }
 
     .about-content-1 p {
         text-align: center;
-        margin-top: 2rem;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        line-height: 1.6;
     }
 
     .btn-heading {
-        justify-content: center;
+        justify-content: flex-start;
+        background-color: var(--neutral-orange-light);
+        border-radius: 1.5rem 0 0 1.5rem;
+        margin-left: -1.5rem;
+        padding-left: 1.5rem;
+        width: calc(100% + 1.5rem);
     }
 
     .about-us-2 p {
-        text-align: center;
+        text-align: left;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-top: 1rem;
     }
 
     .about-content-2 p {
-        text-align: center;
+        text-align: left;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    /* Testimonials section */
+    .test-monial-content h1 {
+        font-size: 2rem;
+        margin-top: 6rem;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
     }
 
     .test-image {
         margin-left: 50%;
         transform: translateX(-50%);
+        width: 70px;
+        height: auto;
     }
 
     .test-monial-card {
-        width: 90%;
+        width: 85%;
         margin-top: 5rem;
+        padding: 1rem;
+        display: none;
     }
 
+    .test-monial-card:first-child {
+        display: flex;
+    }
+
+    .test-monial-card h1 {
+        font-size: 1.2rem;
+        margin-top: 0.5rem;
+    }
+
+    .test-monial-card p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .card-btn {
+        margin-top: 2rem;
+    }
+
+    /* CTA section */
     .cta {
         flex-direction: column;
         height: auto;
-        padding: 3rem 0;
+        padding: 3rem 1.5rem;
         text-align: center;
+    }
+
+    .cta-content h1 {
+        font-size: 2rem;
+        line-height: 1.2;
     }
 
     .cta-btn {
         margin-top: 1.5rem;
     }
 
+    /* Footer section */
     .footer {
         flex-direction: column-reverse;
         align-items: center;
         height: auto;
-        padding: 3rem 0;
-        text-align: center;
+        padding: 3rem 1.5rem;
     }
 
-    .footer-logo,
-    .footer-link-1,
-    .footer-link-2,
-    .footer-btn {
-        margin-top: 2rem;
+    .footer-logo {
+        margin-top: 3rem;
         width: 100%;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .social-icons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .social-icons {
+        margin-top: 1rem;
+    }
+}
+
+    .footer-link-1,
+    .footer-link-2 {
+        margin-top: 2rem;
     }
 
     .footer-link-1 ul,
     .footer-link-2 ul {
-        align-items: center;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
     }
 
     .footer-btn {
-        flex-direction: column;
-        gap: 1rem;
-        padding: 0 1rem;
+        margin-top: 2rem;
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
     }
+
+    .foote-btn input {
+        width: 70%;
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .second-footer-btn button {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
 
 
 }
@@ -659,8 +797,12 @@ body {
 
 
 /* ========== 📱 2. Mobile / Tablets (max-width: 768px) ========== */
-@media (max-width: 768px) {
-
+@media (min-width: 481px) and (max-width: 768px) {
+    /* Navigation */
+    .nav-bar {
+        justify-content: space-between;
+        padding: 0 2rem;
+    }
 
     .nav-links {
         display: none;
@@ -675,50 +817,51 @@ body {
         margin-top: -0.6rem;
     }
 
+    /* Hero section */
     .hero-section {
         flex-direction: column-reverse;
-        gap: 1rem;
+        gap: 2rem;
         align-items: center;
+        padding: 0 2rem;
     }
 
-
     .hero-img {
-
-        max-width: 450px;
-        width: 100%;
+        max-width: 80%;
         height: auto;
-
-
     }
 
     .hero-content {
-        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .hero-content h1 {
         text-align: center;
         font-size: 2.5rem;
-
     }
 
-    br {
+    .hero-br {
         display: none;
     }
 
     .hero-content p {
         text-align: center;
-        margin-top: 1rem;
+        margin-top: 1.5rem;
+        font-size: 1rem;
     }
 
     .hero-btn {
         justify-content: center;
         display: flex;
+        margin-top: 2rem;
     }
 
+    /* About section */
     .about-us-section {
         flex-direction: column;
         gap: 3rem;
-
+        padding: 0 2rem;
     }
 
     .about-content-1 h1 {
@@ -731,15 +874,30 @@ body {
     }
 
     .btn-heading {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .about-us-2 p {
-        text-align: center;
+        text-align: left;
     }
 
     .about-content-2 p {
-        text-align: center;
+        text-align: left;
+    }
+
+    /* Testimonials section */
+    .cards {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0 2rem;
+        gap: 1.5rem;
+        scroll-snap-type: x mandatory;
+    }
+
+    .test-monial-card {
+        min-width: 80%;
+        scroll-snap-align: center;
     }
 
     .test-image {
@@ -747,14 +905,11 @@ body {
         transform: translateX(-50%);
     }
 
-    .test-monial-card {
-        width: 90%;
-    }
-
+    /* CTA section */
     .cta {
         flex-direction: column;
         height: auto;
-        padding: 3rem 0;
+        padding: 3rem 2rem;
         text-align: center;
     }
 
@@ -762,184 +917,112 @@ body {
         margin-top: 1.5rem;
     }
 
+    /* Footer section */
     .footer {
-        flex-direction: column-reverse;
-        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
         height: auto;
-        padding: 3rem 0;
-        text-align: center;
+        padding: 3rem 2rem;
     }
 
-    .footer-logo,
-    .footer-link-1,
-    .footer-link-2,
-    .footer-btn {
-        margin-top: 2rem;
+    .footer-logo {
         width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .footer-link-1,
+    .footer-link-2 {
+        width: auto;
     }
 
     .footer-link-1 ul,
     .footer-link-2 ul {
-        align-items: center;
+        flex-direction: row;
+        gap: 1.5rem;
+        align-items: flex-start;
     }
 
     .footer-btn {
-        flex-direction: column;
-        gap: 1rem;
-        padding: 0 1rem;
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 2rem;
     }
 
-
+    .foote-btn input {
+        width: auto;
+    }
 }
 
 
 /* ========== 📱 3. Tablets / Small Laptops (max-width: 900px) ========== */
-@media (max-width: 900px) {
-
-
-
-
-
-
-    .menu-icon {
-        display: none;
-        margin-top: -0.6rem;
+@media (min-width: 769px) and (max-width: 900px) {
+    .nav-bar {
+        padding: 0 2.5rem;
     }
 
     .hero-section {
-        flex-direction: column-reverse;
-        gap: 1rem;
-        align-items: center;
-    }
-
-
-    .hero-img {
-
-        max-width: 450px;
-        width: 100%;
-        height: auto;
-
-
-    }
-
-    .hero-content {
-        justify-content: center;
-    }
-
-    .hero-content h1 {
-        text-align: center;
-        font-size: 2.5rem;
-
-    }
-
-    br {
-        display: none;
-    }
-
-    .hero-content p {
-        text-align: center;
-        margin-top: 1rem;
-    }
-
-    .hero-btn {
-        justify-content: center;
-        display: flex;
+        padding: 0 2.5rem;
+        gap: 2rem;
     }
 
     .about-us-section {
-        flex-direction: column;
-        gap: 3rem;
-
+        padding: 0 2.5rem;
+        gap: 2rem;
     }
 
-    .about-content-1 h1 {
-        text-align: center;
-    }
-
-    .about-content-1 p {
-        text-align: center;
-        margin-top: 2rem;
-    }
-
-    .btn-heading {
-        justify-content: center;
-    }
-
-    .about-us-2 p {
-        text-align: center;
-    }
-
-    .about-content-2 p {
-        text-align: center;
-    }
-
-    .test-image {
-        margin-left: 50%;
-        transform: translateX(-50%);
+    .cards {
+        padding: 0 2.5rem;
+        gap: 1.5rem;
     }
 
     .test-monial-card {
-        width: 90%;
+        width: 30%;
     }
 
     .cta {
-        flex-direction: column;
-        height: auto;
-        padding: 3rem 0;
-        text-align: center;
-    }
-
-    .cta-btn {
-        margin-top: 1.5rem;
+        padding: 3rem 2.5rem;
     }
 
     .footer {
-        flex-direction: column-reverse;
-        align-items: center;
-        height: auto;
-        padding: 3rem 0;
-        text-align: center;
+        padding: 3rem 2.5rem;
     }
-
-    .footer-logo,
-    .footer-link-1,
-    .footer-link-2,
-    .footer-btn {
-        margin-top: 2rem;
-        width: 100%;
-    }
-
-    .footer-link-1 ul,
-    .footer-link-2 ul {
-        align-items: center;
-    }
-
-    .footer-btn {
-        flex-direction: column;
-        gap: 1rem;
-        padding: 0 1rem;
-    }
-
-    /* footer end */
-
-
-
 }
 
 
 /* ========== 💻 4. Small Laptops / Large Tablets (max-width: 1024px) ========== */
-@media (max-width: 1024px) {
-
+@media (min-width: 901px) and (max-width: 1024px) {
+    .nav-bar {
+        padding: 0 3rem;
+    }
 
     .hero-section {
-
-        gap: 1rem;
+        gap: 2rem;
         justify-content: center;
-
+        padding: 0 3rem;
     }
 
     .about-us-section {
         justify-content: center;
+        padding: 0 3rem;
+    }
+
+    .cards {
+        padding: 0 3rem;
+    }
+
+    .cta {
+        padding: 3rem;
+    }
+
+    .footer {
+        padding: 3rem;
     }
 }
 
