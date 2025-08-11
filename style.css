@@ -5,6 +5,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: "Be Vietnam Pro", sans-serif;
+    scroll-behavior: smooth;
 }
 
 
@@ -16,6 +17,23 @@ body {
     overflow-x: hidden;
     width: 100%;
 }
+
+a {
+  color: inherit;          
+  text-decoration: none;    
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;            
+}
+
+
+a:focus-visible {
+  outline: 2px dashed rgba(0,0,0,0.6);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 
 
 
@@ -267,21 +285,6 @@ body {
     gap: 2rem;
 }
 
-@media (max-width: 480px) {
-    .cards {
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-    }
-    
-    .test-monial-card {
-        display: none;
-    }
-    
-    .test-monial-card:first-child {
-        display: flex;
-    }
-}
 
 
 .test-monial-card {
@@ -432,12 +435,6 @@ body {
     justify-content: center;
 }
 
-@media (max-width: 480px) {
-    .social-icons {
-        margin-top: 1rem;
-    }
-}
-
 .social-icon {
     margin-top: 3rem;
     display: flex;
@@ -521,20 +518,6 @@ body {
     cursor: pointer;
 }
 
-@media (max-width: 480px) {
-    .foote-btn input {
-        width: 70%;
-        padding: 0.8rem;
-        font-size: 0.9rem;
-        border-radius: 1.5rem;
-    }
-    
-    .second-footer-btn button {
-        padding: 0.8rem 1.2rem;
-        font-size: 0.9rem;
-        border-radius: 1.5rem;
-    }
-}
 
 
 .second-footer-btn button {
@@ -652,7 +635,7 @@ body {
     .btn-heading {
         justify-content: flex-start;
         background-color: var(--neutral-orange-light);
-        border-radius: 1.5rem 0 0 1.5rem;
+        border-radius: 1.5rem;
         margin-left: -1.5rem;
         padding-left: 1.5rem;
         width: calc(100% + 1.5rem);
@@ -687,6 +670,7 @@ body {
         transform: translateX(-50%);
         width: 70px;
         height: auto;
+        
     }
 
     .test-monial-card {
@@ -752,11 +736,10 @@ body {
     justify-content: center;
 }
 
-@media (max-width: 480px) {
     .social-icons {
         margin-top: 1rem;
     }
-}
+
 
     .footer-link-1,
     .footer-link-2 {
@@ -788,6 +771,10 @@ body {
     .second-footer-btn button {
         padding: 0.8rem 1.2rem;
         font-size: 0.9rem;
+    } 
+
+    br{
+        display: none !important;
     }
 
 
@@ -958,6 +945,11 @@ body {
     .foote-btn input {
         width: auto;
     }
+
+      br{
+        display: none !important;
+    }
+
 }
 
 
@@ -1024,6 +1016,11 @@ body {
     .footer {
         padding: 3rem;
     }
+
+      br{
+        display: none !important;
+    }
+
 }
 
 @media (min-width: 2560px) {
